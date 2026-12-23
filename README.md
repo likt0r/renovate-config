@@ -8,7 +8,7 @@ Shared Renovate presets for personal repositories.
 
 Base preset extending `config:recommended` with:
 
-- **Exact version pinning** (`rangeStrategy: "pin"`)
+- **Exact version pinning** (`rangeStrategy: "pin"`) and **Docker digest pinning** (`docker:pinDigests`, picks up base-image patch & OS security rebuilds)
 - **3-day release cooldown** (`minimumReleaseAge: "3 days"`) with `internalChecksFilter: "strict"`
 - **3-day cooldown enforced on vulnerability alerts** (`vulnerabilityAlerts.enabled: true`, `vulnerabilityAlerts.minimumReleaseAge: "3 days"`)
 - **Lockfile maintenance enabled** (`lockFileMaintenance.enabled: true`)

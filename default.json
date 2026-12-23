@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Shared Renovate defaults: pinned versions, 3-day supply-chain release cooldown (including vulnerability alerts), and fix(deps) commit types for runtime updates.",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "docker:pinDigests"
   ],
   "rangeStrategy": "pin",
   "minimumReleaseAge": "3 days",
