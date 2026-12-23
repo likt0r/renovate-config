@@ -12,6 +12,7 @@ Base preset extending `config:recommended` with:
 - **3-day release cooldown** (`minimumReleaseAge: "3 days"`) with `internalChecksFilter: "strict"`
 - **3-day cooldown enforced on vulnerability alerts** (`vulnerabilityAlerts.enabled: true`, `vulnerabilityAlerts.minimumReleaseAge: "3 days"`)
 - **Lockfile maintenance enabled** (`lockFileMaintenance.enabled: true`)
+- **`fix(deps)` commit type for runtime and Docker updates** (`dependencies`, `optionalDependencies`, `dockerfile`, `docker-compose`), triggering `release-please` patch releases while `devDependencies` remain `chore`
 
 ### `github>likt0r/renovate-config:npm` (`npm.json`)
 
