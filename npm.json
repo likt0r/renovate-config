@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "npm-specific Renovate settings: exact pinning, 3-day cooldown, and npm lockfile deduplication.",
+  "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "rangeStrategy": "pin",
+      "minimumReleaseAge": "3 days"
+    }
+  ],
+  "postUpdateOptions": ["npmDedupe"]
+}

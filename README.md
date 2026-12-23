@@ -1,0 +1,36 @@
+# renovate-config
+
+Shared Renovate presets for personal repositories.
+
+## Presets
+
+### `github>likt0r/renovate-config` (`default.json`)
+
+Base preset extending `config:recommended` with:
+
+- **Exact version pinning** (`rangeStrategy: "pin"`)
+- **3-day release cooldown** (`minimumReleaseAge: "3 days"`) with `internalChecksFilter: "strict"`
+- **3-day cooldown enforced on vulnerability alerts** (`vulnerabilityAlerts.enabled: true`, `vulnerabilityAlerts.minimumReleaseAge: "3 days"`)
+- **Lockfile maintenance enabled** (`lockFileMaintenance.enabled: true`)
+
+### `github>likt0r/renovate-config:npm` (`npm.json`)
+
+npm-specific preset adding:
+
+- Exact version pinning (`rangeStrategy: "pin"`) and 3-day release cooldown (`minimumReleaseAge: "3 days"`) scoped to `matchManagers: ["npm"]`
+- npm lockfile deduplication (`postUpdateOptions: ["npmDedupe"]`)
+
+## Usage
+
+Place `github>likt0r/renovate-config` after framework presets in `extends` so its pinning and cooldown rules override preset defaults:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>nuxt/renovate-config-nuxt",
+    "github>likt0r/renovate-config",
+    "github>likt0r/renovate-config:npm"
+  ]
+}
+```
