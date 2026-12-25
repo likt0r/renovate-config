@@ -1,8 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate defaults: pinned versions, 3-day supply-chain release cooldown (including vulnerability alerts), fix(deps) commit types for runtime updates, and automerge of non-major updates after green CI.",
+  "description": "Shared Renovate defaults: pinned versions, 3-day supply-chain release cooldown (including vulnerability alerts), conventional commit messages with fix(deps) for runtime updates, and automerge of non-major updates after green CI.",
   "extends": [
     "config:recommended",
+    ":semanticCommits",
     "docker:pinDigests"
   ],
   "rangeStrategy": "pin",
